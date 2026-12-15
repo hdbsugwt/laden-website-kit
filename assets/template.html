@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- DEMO: noindex lassen. Für die echte Seite entfernen. -->
+<meta name="robots" content="noindex">
+<title>{{NAME}} – {{BRANCHE}} in {{STADT}}</title>
+<meta name="description" content="{{KURZBESCHREIBUNG_160_ZEICHEN}}">
+<meta property="og:title" content="{{NAME}} – {{BRANCHE}} in {{STADT}}">
+<meta property="og:description" content="{{KURZBESCHREIBUNG_160_ZEICHEN}}">
+<meta property="og:image" content="img/og.jpg">
+<meta name="theme-color" content="#F7F1E8">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<!-- Schriften lokal: scripts/fonts.sh <ordner> <heading-slug> <body-slug> -->
+<link rel="stylesheet" href="fonts/fonts.css">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+/* ===== Preset aus references/branchen.md hier eintragen ===== */
+:root{
+  --bg:#F7F1E8; --surface:#EFE4D3; --text:#2B211A; --accent:#B5562B; --accent-2:#6E7F5E;
+  --on-accent:#FFFFFF;           /* Textfarbe auf Buttons, Kontrast ≥ 4.5:1 prüfen */
+  --muted:color-mix(in oklab,var(--text) 62%,var(--bg));
+  --line:color-mix(in oklab,var(--text) 14%,var(--bg));
+  --font-head:'Fraunces',Georgia,serif;
+  --font-body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --radius:14px; --radius-lg:22px;
+  --maxw:1180px; --gutter:clamp(20px,5vw,48px);
+  --step-0:clamp(1rem,.96rem + .2vw,1.125rem);
+  --step-1:clamp(1.25rem,1.1rem + .6vw,1.6rem);
+  --step-2:clamp(1.6rem,1.3rem + 1.4vw,2.5rem);
+  --step-3:clamp(2.2rem,1.6rem + 3vw,4.4rem);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--step-0)/1.6 var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-head);font-weight:500;line-height:1.08;letter-spacing:-.02em;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:var(--step-3)} h2{font-size:var(--step-2)} h3{font-size:var(--step-1)}
+p{margin:0 0 1em;max-width:62ch;text-wrap:pretty}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+.section{padding-block:clamp(72px,10vw,140px)}
+.eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:1rem;display:block}
+.lead{font-size:var(--step-1);line-height:1.45;color:var(--muted)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--text);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+
+/* Buttons */
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:.55em;min-height:48px;padding:.8em 1.4em;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid transparent;transition:transform .25s var(--ease),background .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn--primary{background:var(--accent);color:var(--on-accent)}
+.btn--ghost{border-color:currentColor}
+.btn svg{width:1.1em;height:1.1em}
+
+/* Header */
+.header{position:sticky;top:0;z-index:50;background:color-mix(in oklab,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.header.is-scrolled{border-color:var(--line)}
+.header__in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
+.logo{white-space:nowrap;font-family:var(--font-head);font-size:1.45rem;text-decoration:none;letter-spacing:-.01em}
+.nav{display:flex;gap:28px;align-items:center}
+.nav a{text-decoration:none;font-weight:500;font-size:.95rem;opacity:.85}
+.nav a:hover{opacity:1}
+.nav .btn{opacity:1}
+@media (max-width:860px){.nav a:not(.btn){display:none}}
+@media (max-width:700px){.nav .btn{display:none}} /* auf dem Handy übernimmt die Anruf-Leiste */
+
+/* Hero */
+.hero{padding-block:clamp(40px,7vw,96px) clamp(64px,9vw,120px)}
+.hero__grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:2rem}
+.hero__meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:2rem;font-size:.95rem;color:var(--muted)}
+.hero__media{aspect-ratio:4/5;border-radius:var(--radius-lg);overflow:hidden;background:var(--surface);position:relative}
+.hero__media img{width:100%;height:100%;object-fit:cover}
+.badge-open{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--text)}
+.badge-open::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.badge-open.is-open::before{background:#2E9B5B;box-shadow:0 0 0 4px color-mix(in oklab,#2E9B5B 22%,transparent)}
+@media (max-width:860px){.hero__grid{grid-template-columns:1fr}.hero__media{aspect-ratio:4/3;order:-1}}
+
+/* Leistungen / Karte */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:3rem}
+.card{background:var(--surface);border-radius:var(--radius);padding:28px}
+.card h3{margin-bottom:.35em}
+.card p{color:var(--muted);margin:0}
+.menu{margin-top:3rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px 64px}
+.menu__item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.menu__item strong{font-weight:600}
+.menu__item span{color:var(--muted);font-size:.95rem;grid-column:1}
+.menu__price{font-variant-numeric:tabular-nums;font-weight:600}
+
+/* Split / Über uns */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.split__media{border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:1/1;background:var(--surface)}
+.split__media img{width:100%;height:100%;object-fit:cover}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+
+/* Galerie */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:3rem}
+.gallery figure{margin:0;border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.gallery figure:hover img{transform:scale(1.04)}
+.g1{grid-column:span 7;aspect-ratio:7/5}.g2{grid-column:span 5;aspect-ratio:5/5}
+.g3{grid-column:span 4;aspect-ratio:1}.g4{grid-column:span 4;aspect-ratio:1}.g5{grid-column:span 4;aspect-ratio:1}
+@media (max-width:700px){.gallery figure{grid-column:span 12!important;aspect-ratio:4/3!important}}
+
+/* Bewertungen */
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:3rem}
+.review{border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.review blockquote{margin:0 0 1rem;font-family:var(--font-head);font-size:var(--step-1);line-height:1.35}
+.review cite{font-style:normal;color:var(--muted);font-size:.9rem}
+.stars{color:var(--accent);letter-spacing:2px;margin-bottom:.8rem}
+
+/* Zeiten + Kontakt */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
+.hours{width:100%;border-collapse:collapse;margin-top:1.5rem}
+.hours td{padding:12px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.is-today td{font-weight:700}
+.contact-list{list-style:none;padding:0;margin:1.5rem 0 2rem;display:grid;gap:14px}
+.contact-list a{text-decoration:none;border-bottom:1px solid var(--line)}
+.map{margin-top:1rem;border-radius:var(--radius);overflow:hidden;background:var(--surface);aspect-ratio:16/10;display:grid;place-items:center;text-align:center;padding:24px}
+.map p{font-size:.85rem;color:var(--muted);margin:12px auto 0}
+.map iframe{width:100%;height:100%;border:0}
+@media (max-width:860px){.info{grid-template-columns:1fr}}
+
+/* CTA-Band */
+.band{background:var(--text);color:var(--bg);border-radius:var(--radius-lg);padding:clamp(40px,7vw,88px);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.band h2{margin:0;max-width:18ch}
+.band .btn--primary{background:var(--bg);color:var(--text)}
+
+/* Footer */
+.footer{padding-block:56px 96px;color:var(--muted);font-size:.92rem}
+.footer__in{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;border-top:1px solid var(--line);padding-top:32px}
+.footer a{text-decoration:none}
+.footer nav{display:flex;gap:24px}
+
+/* Mobile Anruf-Leiste */
+.callbar{display:none}
+@media (max-width:700px){
+  .callbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;inset:auto 12px 12px;z-index:60}
+  .callbar .btn{justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .callbar .btn--ghost{background:var(--bg)}
+}
+
+/* Einblenden beim Scrollen */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .reveal.is-in{opacity:1;transform:none}
+.demo-note{font-size:.75rem;background:var(--accent-2);color:#fff;text-align:center;padding:6px 12px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<!-- DEMO-Hinweis: für die echte Seite entfernen -->
+<div class="demo-note">Entwurf für {{NAME}} – Beispieltexte und -bilder, nicht veröffentlicht</div>
+
+<header class="header" id="top">
+  <div class="wrap header__in">
+    <a class="logo" href="#top">{{NAME}}</a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#leistungen">{{LEISTUNGEN_LABEL}}</a>
+      <a href="#ueber-uns">Über uns</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#kontakt">Öffnungszeiten &amp; Kontakt</a>
+      <a class="btn btn--primary" href="{{CTA_LINK}}">{{CTA_TEXT}}</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="reveal">
+        <span class="eyebrow">{{BRANCHE}} in {{STADTTEIL_ODER_STADT}}</span>
+        <h1>{{HEADLINE_KURZ_UND_KONKRET}}</h1>
+        <p class="lead">{{SUBLINE_1_2_SAETZE}}</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="{{CTA_LINK}}">{{CTA_TEXT}}</a>
+          <a class="btn btn--ghost" href="#leistungen">{{ZWEIT_CTA}}</a>
+        </div>
+        <div class="hero__meta">
+          <span class="badge-open" data-open-badge>Öffnungszeiten</span>
+          <span>{{STRASSE}}, {{PLZ}} {{STADT}}</span>
+          <span>★ {{GOOGLE_SCHNITT}} bei Google</span>
+        </div>
+      </div>
+      <div class="hero__media reveal">
+        <img src="img/hero.jpg" alt="{{ALT_HERO}}" width="1200" height="1500" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="leistungen" style="background:var(--surface)">
+    <div class="wrap">
+      <span class="eyebrow reveal">{{LEISTUNGEN_LABEL}}</span>
+      <h2 class="reveal">{{LEISTUNGEN_HEADLINE}}</h2>
+      <!-- Variante A: Preisliste/Speisekarte -->
+      <div class="menu reveal">
+        <div class="menu__item"><strong>{{POSITION}}</strong><b class="menu__price">{{PREIS}} €</b><span>{{BESCHREIBUNG}}</span></div>
+        <div class="menu__item"><strong>{{POSITION}}</strong><b class="menu__price">{{PREIS}} €</b><span>{{BESCHREIBUNG}}</span></div>
+        <div class="menu__item"><strong>{{POSITION}}</strong><b class="menu__price">{{PREIS}} €</b><span>{{BESCHREIBUNG}}</span></div>
+        <div class="menu__item"><strong>{{POSITION}}</strong><b class="menu__price">{{PREIS}} €</b><span>{{BESCHREIBUNG}}</span></div>
+      </div>
+      <!-- Variante B: Leistungs-Karten (statt oder zusätzlich zu A)
+      <div class="cards">
+        <article class="card reveal"><h3>{{LEISTUNG}}</h3><p>{{NUTZEN_1_SATZ}}</p></article>
+      </div> -->
+    </div>
+  </section>
+
+  <section class="section" id="ueber-uns">
+    <div class="wrap split">
+      <div class="split__media reveal"><img src="img/team.jpg" alt="{{ALT_TEAM}}" width="1000" height="1000" loading="lazy"></div>
+      <div class="reveal">
+        <span class="eyebrow">Über uns</span>
+        <h2>{{UEBER_UNS_HEADLINE}}</h2>
+        <p>{{UEBER_UNS_TEXT_PERSOENLICH_3_4_SAETZE}}</p>
+        <p>{{INHABER_NAME}}, Inhaber/in</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="galerie" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="reveal">{{GALERIE_HEADLINE}}</h2>
+      <div class="gallery">
+        <figure class="g1 reveal"><img src="img/g1.jpg" alt="{{ALT}}" loading="lazy"></figure>
+        <figure class="g2 reveal"><img src="img/g2.jpg" alt="{{ALT}}" loading="lazy"></figure>
+        <figure class="g3 reveal"><img src="img/g3.jpg" alt="{{ALT}}" loading="lazy"></figure>
+        <figure class="g4 reveal"><img src="img/g4.jpg" alt="{{ALT}}" loading="lazy"></figure>
+        <figure class="g5 reveal"><img src="img/g5.jpg" alt="{{ALT}}" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="bewertungen" style="background:var(--surface)">
+    <div class="wrap">
+      <span class="eyebrow reveal">Bewertungen</span>
+      <h2 class="reveal">{{BEWERTUNGEN_HEADLINE}}</h2>
+      <!-- Nur echte Bewertungen mit Quelle. In Demos als Beispiel kennzeichnen. -->
+      <div class="reviews">
+        <figure class="review reveal"><div class="stars" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>„{{ZITAT}}“</blockquote><cite>{{VORNAME_K.}} · Google</cite></figure>
+        <figure class="review reveal"><div class="stars" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>„{{ZITAT}}“</blockquote><cite>{{VORNAME_K.}} · Google</cite></figure>
+        <figure class="review reveal"><div class="stars" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>„{{ZITAT}}“</blockquote><cite>{{VORNAME_K.}} · Google</cite></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kontakt">
+    <div class="wrap info">
+      <div class="reveal">
+        <span class="eyebrow">Öffnungszeiten</span>
+        <h2>Wann wir da sind</h2>
+        <!-- data-hours: je Tag "HH:MM-HH:MM" oder "" (geschlossen), mehrere Zeiten mit Komma. Mo=1 … So=0 -->
+        <table class="hours" data-hours='{"1":"","2":"09:00-18:00","3":"09:00-18:00","4":"09:00-20:00","5":"09:00-18:00","6":"09:00-14:00","0":""}'>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Kontakt</span>
+        <h2>So finden Sie uns</h2>
+        <ul class="contact-list">
+          <li>{{STRASSE}}, {{PLZ}} {{STADT}}</li>
+          <li><a href="tel:{{TEL_INTERNATIONAL}}">{{TEL_ANZEIGE}}</a></li>
+          <li><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></li>
+          <li><a href="https://www.instagram.com/{{INSTAGRAM}}/" rel="noopener">Instagram @{{INSTAGRAM}}</a></li>
+        </ul>
+        <a class="btn btn--primary" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ADRESSE_URLENCODED}}" rel="noopener">Route planen</a>
+        <!-- Karte erst nach Klick laden (DSGVO) -->
+        <div class="map" data-map-src="https://www.google.com/maps?q={{ADRESSE_URLENCODED}}&amp;output=embed">
+          <div>
+            <button class="btn btn--ghost" type="button" data-map-load>Karte anzeigen</button>
+            <p>Beim Laden der Karte werden Daten an Google übertragen. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="band reveal">
+        <h2>{{ABSCHLUSS_HEADLINE}}</h2>
+        <a class="btn btn--primary" href="{{CTA_LINK}}">{{CTA_TEXT}}</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <span>© <span data-year></span> {{NAME}}</span>
+    <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn--primary" href="tel:{{TEL_INTERNATIONAL}}">Anrufen</a>
+  <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ADRESSE_URLENCODED}}">Route</a>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"{{SCHEMA_TYP}}",
+  "name":"{{NAME}}",
+  "image":"img/hero.jpg",
+  "telephone":"{{TEL_INTERNATIONAL}}",
+  "address":{"@type":"PostalAddress","streetAddress":"{{STRASSE}}","postalCode":"{{PLZ}}","addressLocality":"{{STADT}}","addressCountry":"DE"},
+  "url":"https://{{DOMAIN}}/",
+  "openingHoursSpecification":[]
+}
+</script>
+<script>
+(() => {
+  const days = ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+  const order = [1,2,3,4,5,6,0];
+  const table = document.querySelector("[data-hours]");
+  if (table) {
+    const hours = JSON.parse(table.dataset.hours);
+    const now = new Date(), today = now.getDay(), mins = now.getHours()*60 + now.getMinutes();
+    const toMin = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
+    const body = table.querySelector("tbody");
+    order.forEach(d => {
+      const tr = document.createElement("tr");
+      if (d === today) tr.className = "is-today";
+      const v = hours[d] || "";
+      tr.innerHTML = `<td>${days[d]}</td><td>${v ? v.replace(/-/g,"–").replace(/,/g,", ") + " Uhr" : "geschlossen"}</td>`;
+      body.appendChild(tr);
+    });
+    const open = (hours[today] || "").split(",").filter(Boolean).some(r => { const [a,b] = r.split("-"); return mins >= toMin(a) && mins < toMin(b); });
+    const badge = document.querySelector("[data-open-badge]");
+    if (badge) { badge.textContent = open ? "Jetzt geöffnet" : "Gerade geschlossen"; badge.classList.toggle("is-open", open); }
+    // Öffnungszeiten auch für Google (JSON-LD) füllen
+    const ld = document.querySelector('script[type="application/ld+json"]');
+    try {
+      const data = JSON.parse(ld.textContent);
+      const en = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+      data.openingHoursSpecification = order.flatMap(d => (hours[d]||"").split(",").filter(Boolean).map(r => { const [a,b] = r.split("-"); return {"@type":"OpeningHoursSpecification","dayOfWeek":en[d],"opens":a,"closes":b}; }));
+      ld.textContent = JSON.stringify(data);
+    } catch (e) {}
+  }
+  document.querySelectorAll("[data-map-load]").forEach(btn => btn.addEventListener("click", () => {
+    const box = btn.closest("[data-map-src]");
+    box.innerHTML = `<iframe src="${box.dataset.mapSrc}" title="Karte" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+  }));
+  const header = document.querySelector(".header");
+  addEventListener("scroll", () => header.classList.toggle("is-scrolled", scrollY > 8), {passive:true});
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
