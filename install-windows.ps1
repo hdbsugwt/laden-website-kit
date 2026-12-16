@@ -49,6 +49,19 @@ try {
   if (Clone 'supabase/agent-skills' 'sb') {
     'supabase','supabase-postgres-best-practices' | ForEach-Object { Put (Join-Path $T "sb\skills\$_") }
   }
+  $ecc = Join-Path $T 'ecc'
+  git clone -q --depth 1 --filter=blob:none --sparse https://github.com/affaan-m/ECC $ecc 2>$null
+  if ($LASTEXITCODE -eq 0) {
+    $E = 'seo','frontend-a11y','make-interfaces-feel-better','motion-foundations','motion-patterns','brand-discovery','marketing-campaign','market-research'
+    git -C $ecc sparse-checkout set ($E | ForEach-Object { "skills/$_" }) 2>$null
+    $E | ForEach-Object { Put (Join-Path $ecc "skills\$_") }
+  }
+  if (Clone 'D4Vinci/Scrapling' 'scr') {
+    $d = Join-Path $T 'scrapling-official'
+    Copy-Item -Recurse (Join-Path $T 'scr\agent-skill\Scrapling-Skill') $d
+    Put $d
+  }
+  if (Clone 'JCodesMore/ai-website-cloner-template' 'cl') { Put (Join-Path $T 'cl\.agents\skills\clone-website') }
   $od = Join-Path $T 'od'
   git clone -q --depth 1 --filter=blob:none --sparse https://github.com/nexu-io/open-design $od 2>$null
   if ($LASTEXITCODE -eq 0) {
