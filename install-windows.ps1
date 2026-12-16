@@ -46,6 +46,9 @@ try {
   if (Clone 'vercel-labs/agent-skills' 'v') {
     'web-design-guidelines','react-best-practices' | ForEach-Object { Put (Join-Path $T "v\skills\$_") }
   }
+  if (Clone 'supabase/agent-skills' 'sb') {
+    'supabase','supabase-postgres-best-practices' | ForEach-Object { Put (Join-Path $T "sb\skills\$_") }
+  }
   $od = Join-Path $T 'od'
   git clone -q --depth 1 --filter=blob:none --sparse https://github.com/nexu-io/open-design $od 2>$null
   if ($LASTEXITCODE -eq 0) {
