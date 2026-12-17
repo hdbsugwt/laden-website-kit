@@ -14,7 +14,7 @@ Ziel: In kurzer Zeit eine Website, die ein Ladeninhaber sieht und sofort haben w
 - `references/prompts.md`: Prompts für den Nutzer. Zeigen, wenn er fragt, wie er dich am besten nutzt.
 - `assets/template.html`: Grundvorlage (One-Pager, alle Platzhalter `{{…}}`). `assets/legal.html`: Vorlage für Impressum/Datenschutz.
 - `scripts/fonts.sh <ordner> <slug> <slug>`: lädt Schriften von Fontsource (npm) und erzeugt `fonts/fonts.css`. Niemals Google-Fonts-CDN.
-- `scripts/vorlesen.sh "Text" datei.mp3 [stimme]`: Sprechertext als MP3 + Untertitel (.srt) mit edge-tts, z. B. für Werbevideos, Social-Media-Clips oder eine Vorlese-Funktion. `--stimmen` zeigt deutsche Stimmen (Standard de-DE-KatjaNeural, männlich de-DE-ConradNeural). Tempo mit `RATE=+10%`.
+- `scripts/vorlesen.sh "Text" datei.mp3 [stimme] [stimmung]`: Sprechertext als MP3 + Untertitel (.srt) mit edge-tts, z. B. für Werbevideos, Social-Media-Clips oder Story-Videos. `--stimmen` zeigt deutsche Stimmen (Standard de-DE-KatjaNeural, männlich de-DE-ConradNeural/KillianNeural). Stimmungen (`--stimmungen`): normal, erzaehler, verfolgung, wuetend, panik, fluestern, unheimlich, cool, funk. Feintuning mit `RATE=+10%`, `PITCH=-5Hz`, `VOLUME=+20%`.
 
 ## Ablauf
 
