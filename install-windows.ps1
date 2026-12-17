@@ -76,6 +76,11 @@ try {
     Put $k
   }
 
+  # edge-tts (Text zu Sprache)
+  $py = Get-Command python -ErrorAction SilentlyContinue
+  if ($py) { python -m pip install -q --user --upgrade edge-tts; Write-Host "  + edge-tts" }
+  else { Write-Host "  (edge-tts übersprungen: Python fehlt – winget install Python.Python.3.12)" -ForegroundColor Yellow }
+
   # Notiz für jeden Chat (wird angehängt, bestehender Inhalt bleibt)
   $md = Join-Path $Claude 'CLAUDE.md'
   $marker = '<!-- laden-website-kit -->'
