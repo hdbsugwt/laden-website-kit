@@ -41,7 +41,7 @@ tmp="$(mktemp --suffix=.mp3)"; trap 'rm -f "$tmp"' EXIT
 edge-tts "${args[@]}" --voice "$voice" --rate="${RATE:-$r}" --pitch="${PITCH:-$p}" --volume="${VOLUME:-$v}" \
   "${src[@]}" --write-media "$tmp" --write-subtitles "${out%.*}.srt"
 if [ -n "$fx" ] && command -v ffmpeg >/dev/null; then
-  ffmpeg -loglevel error -y -i "$tmp" -af "$fx,alimiter=limit=0.89" -ar 44100 -b:a 192k "$out"
+  ffmpeg -nostdin -loglevel error -y -i "$tmp" -af "$fx,alimiter=limit=0.89" -ar 44100 -b:a 192k "$out"
 else
   cp "$tmp" "$out"
 fi
