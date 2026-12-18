@@ -38,6 +38,7 @@ try {
     Get-ChildItem -Directory (Join-Path $T 'pt\skills') | ForEach-Object { Put $_.FullName }
   }
   if (Clone 'multica-ai/andrej-karpathy-skills' 'k') { Put (Join-Path $T 'k\skills\karpathy-guidelines') }
+  if (Clone 'Jakeschincariol/instagram-agent-skill' 'ig') { Get-ChildItem (Join-Path $T 'ig\skills') -Directory | ForEach-Object { Put $_.FullName } }
   if (Clone 'Leonxlnx/taste-skill' 'ts') { Put (Join-Path $T 'ts\skills\taste-skill') }
   if (Clone 'nextlevelbuilder/ui-ux-pro-max-skill' 'ux') {
     'ui-ux-pro-max','ui-styling','design-system','brand','banner-design','design' |
